@@ -1,3 +1,5 @@
+This repository publishes through the GitHub Pages Actions workflow in `.github/workflows/pages.yml`.
+
 # Henry Cee — Particle Portfolio
 
 A personal portfolio built around a single GPU-rendered particle field. The visible typographic content, section headings, monogram, timelines and project formations are converted to point targets and drawn as particles with a custom Three.js shader.
