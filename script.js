@@ -21,6 +21,7 @@ if (!THREE) {
   if (title) title.textContent = 'The particle engine could not be downloaded.';
   if (detail) detail.textContent = `Tried both Three.js CDNs. ${threeLoadError?.message || 'Network request failed.'}`;
   if (fallback) fallback.hidden = false;
+  document.querySelector('#retryEngine')?.addEventListener('click', () => location.reload());
   document.querySelector('#loader')?.classList.add('done');
   throw new Error('THREE_MODULE_LOAD_FAILED', { cause: threeLoadError });
 }
@@ -329,8 +330,10 @@ function setupThree() {
     }, false);
     $('#retryEngine')?.addEventListener('click', () => location.reload());
     setTimeout(() => {
-      $('#loader')?.classList.add('done');
-      $('#fallback').hidden = true;
+      if (!rendererFailure) {
+        $('#loader')?.classList.add('done');
+        $('#fallback').hidden = true;
+      }
     }, 650);
   } catch (err) {
     showEngineError(err, initializationStage);
