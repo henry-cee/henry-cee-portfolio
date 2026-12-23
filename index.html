@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a08">
+  <meta name="description" content="Henry Cee — technology-focused builder exploring AI, software, mapping, web development and interactive digital experiences.">
+  <title>Henry Cee — Particle Portfolio</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <div class="loader" id="loader" aria-live="polite">
+    <div class="loader-mark">HC<span>✳</span></div>
+    <div class="loader-line"><i id="loaderProgress"></i></div>
+    <p id="loaderText">GATHERING THE PARTICLES</p>
+  </div>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="edge-vignette" aria-hidden="true"></div>
+
+  <header class="topbar" aria-label="Main navigation">
+    <a class="brand" href="#home" aria-label="Henry Cee home">HC<span>✳</span></a>
+    <nav class="desktop-nav">
+      <a href="#about" data-nav="1">ABOUT</a><a href="#journey" data-nav="2">JOURNEY</a><a href="#projects" data-nav="3">PROJECTS</a><a href="#gozie" data-nav="4">GOZIE AI</a><a href="#stack" data-nav="5">STACK</a>
+    </nav>
+    <div class="top-actions"><span class="availability"><i></i> BUILDING THE NEXT THING</span><a class="contact-link" href="#contact">LET'S TALK <b>↗</b></a></div>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#about">ABOUT ↗</a><a href="#journey">JOURNEY ↗</a><a href="#projects">PROJECTS ↗</a><a href="#gozie">GOZIE AI ↗</a><a href="#stack">STACK ↗</a><a href="#contact">CONTACT ↗</a>
+  </nav>
+
+  <main id="mainContent">
+    <section class="scroll-section hero-section" id="home" data-scene="0" aria-label="Introduction">
+      <h1 class="sr-only">Henry Cee — Technology-focused builder</h1>
+      <p class="sr-only">A particle-generated portfolio. Move your pointer to push particles away, hold to attract them, or use touch on a phone.</p>
+    </section>
+    <section class="scroll-section" id="about" data-scene="1" aria-label="About Henry Cee"><h2 class="sr-only">About me</h2><p class="sr-only">Henry Cee, also known as Gozie, is a technology-focused builder interested in artificial intelligence, software engineering, web development, mapping, global legal information and 3D experiences.</p></section>
+    <section class="scroll-section" id="journey" data-scene="2" aria-label="My journey"><h2 class="sr-only">How I got here</h2><p class="sr-only">A timeline of learning, experimentation, building independent software, AI models and ambitious digital products.</p></section>
+    <section class="scroll-section" id="projects" data-scene="3" aria-label="Selected projects"><h2 class="sr-only">Things I am building</h2><p class="sr-only">GOZIE AI, FUTO Maps, World Law Atlas, GOZIE Search, Chater, GOZIE Launcher, Software Engineering List and Anthesis.</p></section>
+    <section class="scroll-section" id="gozie" data-scene="4" aria-label="GOZIE AI"><h2 class="sr-only">GOZIE AI</h2><p class="sr-only">An independent personal AI model project, including GOZIE-100M and a smaller Mini GOZIE experiment.</p></section>
+    <section class="scroll-section" id="stack" data-scene="5" aria-label="Interests and technology"><h2 class="sr-only">What I explore</h2><p class="sr-only">AI models, Python, PyTorch, GGUF, llama.cpp, HTML, CSS, JavaScript, Three.js, GitHub, Cloudflare Workers, mobile apps, mapping and 3D modelling.</p></section>
+    <section class="scroll-section" id="contact" data-scene="6" aria-label="Contact and collaboration"><h2 class="sr-only">Have something to build?</h2><p class="sr-only">Henry is interested in ambitious technology ideas and meaningful collaborations. Contact links will be added when supplied.</p></section>
+  </main>
+
+  <div class="hud hud-left"><span class="hud-kicker">INTERACTIVE PARTICLE STUDY</span><span id="sceneCounter">01 / 07</span></div>
+  <div class="hud hud-right"><span id="particleCount">0 PARTICLES</span><span id="interactionLabel">MOVE TO REPEL · HOLD TO ATTRACT</span></div>
+  <div class="scroll-track"><div id="scrollProgress"></div></div>
+  <div class="scene-indicator" id="sceneIndicator" aria-label="Portfolio sections">
+    <button class="active" data-go="0" aria-label="Introduction"><i></i></button><button data-go="1" aria-label="About"><i></i></button><button data-go="2" aria-label="Journey"><i></i></button><button data-go="3" aria-label="Projects"><i></i></button><button data-go="4" aria-label="GOZIE AI"><i></i></button><button data-go="5" aria-label="Interests"><i></i></button><button data-go="6" aria-label="Contact"><i></i></button>
+  </div>
+  <div class="bottom-note"><span>HENRY CEE <b>✳</b> GOZIE</span><span id="sceneHint">SCROLL TO EXPLORE</span><span>MADE OF PARTICLES, NOT PICTURES</span></div>
+  <div class="cursor-tip" id="cursorTip"><span class="tip-dot"></span><span>HOLD / TOUCH TO ATTRACT</span></div>
+  <div class="mode-control" aria-label="Particle interaction mode">
+    <button id="modeButton" type="button" aria-label="Switch particle interaction mode"><span class="mode-icon">↔</span><span id="modeText">REPULSE</span></button>
+  </div>
+  <div class="sound-control"><button id="soundButton" type="button" aria-pressed="false"><span>♫</span><b id="soundText">SOUND OFF</b></button></div>
+  <div class="fallback" id="fallback" hidden>
+    <div class="fallback-inner"><p>HC ✳ / PARTICLE PORTFOLIO</p><h1>Henry Cee</h1><h2>Technology-focused builder.</h2><p>This experience needs WebGL and an internet connection to load Three.js. Please enable hardware acceleration or use a modern browser.</p></div>
+  </div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
