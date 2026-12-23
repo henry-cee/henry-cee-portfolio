@@ -15,9 +15,9 @@ const SECTIONS = [
 ];
 const PROJECTS = [
   {title:'GOZIE AI',sub:'Independent AI model development',tag:'AI / LOCAL INFERENCE',url:'https://github.com/henry-cee'},
-  {title:'FUTO MAPS',sub:'A mobile-first campus mapping system',tag:'MAPPING / NAVIGATION',url:'https://github.com/henry-cee/futo-maps'},
-  {title:'WORLD LAW ATLAS',sub:'A worldwide legal information platform',tag:'GLOBAL DATA / LEGAL TECH',url:'https://github.com/henry-cee/world-law-atlas'},
-  {title:'GOZIE SEARCH',sub:'A search experience built under the GOZIE identity',tag:'SEARCH / WEB',url:'https://github.com/henry-cee'},
+  {title:'FUTO MAPS',sub:'FUTO campus map, places and routes',tag:'MAPPING / NAVIGATION',url:'https://github.com/henry-cee/futo-maps'},
+  {title:'WORLD LAW ATLAS',sub:'Geography and legal information across countries',tag:'GLOBAL DATA / LEGAL TECH',url:'https://github.com/henry-cee/world-law-atlas'},
+  {title:'GOZIE SEARCH',sub:'A search experience under the GOZIE identity',tag:'SEARCH / WEB',url:'https://github.com/henry-cee'},
   {title:'CHATER',sub:'A messaging-focused progressive web app',tag:'PWA / COMMUNICATION',url:'https://github.com/henry-cee'},
   {title:'GOZIE LAUNCHER',sub:'A personal Android launcher concept',tag:'ANDROID / INTERFACE',url:'https://github.com/henry-cee'},
   {title:'ANTHESIS',sub:'A procedural Three.js flower experience',tag:'THREE.JS / CREATIVE CODE',url:'https://github.com/henry-cee/petal-flower-shop'},
@@ -53,9 +53,15 @@ function drawHeader(ctx, idx) {
   text(ctx,'HC',pad,smallScreen()?38:46,smallScreen()?22:25,p.white,700);
   text(ctx,'✳',pad+31,smallScreen()?27:31,12,p.yellow,700);
   const nav=smallScreen()?[menuOpen?'CLOSE':'MENU']:['ABOUT','JOURNEY','PROJECTS','GOZIE AI','STACK'];
-  const sizes=smallScreen()?8:9; let x=width-pad;
-  ctx.textAlign='right';
-  nav.forEach((item,i)=>{text(ctx,item,x,smallScreen()?35:39,sizes,(idx===i+1)?p.yellow:p.grey,500,'DM Mono','right');x-=ctx.measureText(item).width+(smallScreen()?0:24);});
+  const sizes=smallScreen()?8:9;
+  if(smallScreen()){
+    text(ctx,nav[0],width-pad,35,sizes,p.yellow,500,'DM Mono','right');
+  }else{
+    let x=width*.31;
+    nav.forEach((item,i)=>{text(ctx,item,x,39,sizes,(idx===i+1)?p.yellow:p.grey,500,'DM Mono','left');ctx.font=`500 ${sizes}px "DM Mono", monospace`;x+=ctx.measureText(item).width+22;});
+    text(ctx,'● BUILDING',width-pad-116,38,7,p.grey,400,'DM Mono','right');
+    text(ctx,"LET'S TALK ↗",width-pad,55,7,p.yellow,500,'DM Mono','right');
+  }
   line(ctx,pad,smallScreen()?60:70,width-pad,smallScreen()?60:70,.12);
   text(ctx,'INTERACTIVE PARTICLE PORTFOLIO',pad,smallScreen()?81:91,7,p.grey,400,'DM Mono');
   text(ctx,smallScreen()?'TOUCH / HOLD TO PULL':'MOVE = PUSH  /  HOLD = PULL',width-pad,smallScreen()?81:91,7,p.grey,400,'DM Mono','right');
@@ -65,8 +71,8 @@ function drawFooter(ctx, idx) {
   text(ctx,'HENRY CEE  ✳  GOZIE',pad,height-25,smallScreen()?7:8,p.grey,400,'DM Mono');
   text(ctx,`${String(idx+1).padStart(2,'0')} / 07`,width/2,height-25,8,p.yellow,500,'DM Mono','center');
   text(ctx,'SCROLL TO EXPLORE',width-pad,height-25,smallScreen()?7:8,p.grey,400,'DM Mono','right');
-  text(ctx,soundOn?'SOUND ON':'SOUND OFF',pad,height-51,7,p.grey,400,'DM Mono');
-  text(ctx,attractionMode?'ATTRACT MODE':'REPULSE MODE',width-pad,height-51,7,p.yellow,400,'DM Mono','right');
+  text(ctx,soundOn?'SOUND ON':'SOUND OFF',pad,height-78,7,p.grey,400,'DM Mono');
+  text(ctx,attractionMode?'ATTRACT MODE':'REPULSE MODE',width-pad,height-78,7,p.yellow,400,'DM Mono','right');
 }
 function label(ctx,value,x,y) { const p=palette(); text(ctx,value,x,y,smallScreen()?8:9,p.yellow,500,'DM Mono'); }
 function drawMonogram(ctx,cx,cy,r) {
@@ -129,16 +135,17 @@ function drawProjects(ctx) {
   const p=palette(),m=smallScreen(),x=m?width*.08:width*.105,y=m?height*.17:height*.205;
   label(ctx,'04 — SELECTED BUILDS / EXPERIMENTS',x,y-9);
   text(ctx,'THINGS I',x,y+(m?53:73),m?47:78,p.white,700);text(ctx,'AM BUILDING.',x,y+(m?99:145),m?43:72,p.yellow,700);
-  const cols=2, rows=Math.ceil(PROJECTS.length/cols), cardW=m?width*.38:width*.345, cardH=60, gapY=m?76:69;
+  const cols=2, rows=Math.ceil(PROJECTS.length/cols), cardW=m?width*.38:width*.345, cardH=72, gapY=m?80:92;
   const sx=x, sy=m?height*.43:height*.405;
   PROJECTS.forEach((item,i)=>{
     const col=i%cols,row=Math.floor(i/cols),cx=sx+col*(cardW+width*.055),cy=sy+row*gapY;
     line(ctx,cx,cy,cx+cardW,cy,.38);text(ctx,String(i+1).padStart(2,'0'),cx,cy+19,8,p.yellow,500,'DM Mono');
-    text(ctx,item.title,cx,cy+39,m?8.2:13,p.white,600);
-    text(ctx,item.tag,cx,cy+53,m?5.6:7,p.grey,400,'DM Mono');
+    text(ctx,item.title,cx,cy+38,m?8.1:13,p.white,600);
+    text(ctx,item.sub.slice(0,m?22:38),cx,cy+52,m?6.1:9,p.grey,400,'Space Grotesk');
+    text(ctx,item.tag,cx,cy+66,m?5.1:7,p.yellow,400,'DM Mono');
     if(!m)text(ctx,'↗',cx+cardW-7,cy+35,15,p.yellow,500,'Space Grotesk','right');
   });
-  if(m)text(ctx,'TAP A PROJECT TO OPEN ITS REPOSITORY',x,height*.88,6,p.grey,400,'DM Mono');
+  if(m)text(ctx,'TAP A PROJECT TO OPEN ITS REPOSITORY',x,height*.90,6,p.grey,400,'DM Mono');
   else text(ctx,'SELECT A FORMATION TO OPEN THE PROJECT REPOSITORY',x,height*.91,8,p.grey,400,'DM Mono');
 }
 function drawGozie(ctx) {
@@ -146,18 +153,19 @@ function drawGozie(ctx) {
   label(ctx,'05 — THE INDEPENDENT MODEL PROJECT',x,y-9);
   text(ctx,'GOZIE',x,y+(m?56:82),m?59:98,p.white,700);text(ctx,'AI.',x,y+(m?111:160),m?61:100,p.yellow,700);
   drawWrapped(ctx,'A personal AI model project with a long-term goal: useful, locally runnable intelligence that does not depend permanently on paid cloud APIs.',x,y+(m?151:197),m?width*.81:width*.46,m?19:26,`${m?11:15}px "Space Grotesk", Arial`);
-  const facts=[['GOZIE-100M','100.8M PARAMETERS · INITIAL WEIGHTS'],['MINI GOZIE V2','SMALL EXPERIMENTAL GPT-2 MODEL'],['LOCAL FIRST','PHONE INFERENCE · GGUF · LLAMA.CPP'],['LANGUAGE VISION','ENGLISH · IGBO · NIGERIAN PIDGIN · MORE']];
+  const facts=[['GOZIE-100M','100.8M PARAMS · INITIAL WEIGHTS'],['MINI GOZIE V2','478K PARAMS · SMALL GPT-2 EXPERIMENT'],['LOCAL FIRST','PHONE INFERENCE · GGUF · LLAMA.CPP'],['LANGUAGE VISION','ENGLISH · IGBO · PIDGIN · INTERNATIONAL']];
   const sx=m?x:x+width*.56, sy=m?height*.61:height*.33, w=m?width*.8:width*.32, gap=m?43:58;
   facts.forEach((f,i)=>{const yy=sy+i*gap;line(ctx,sx,yy-17,sx+w,yy-17,.3);text(ctx,f[0],sx,yy, m?9:11,p.yellow,500,'DM Mono');text(ctx,f[1],sx,yy+17,m?7:8,p.grey,400,'DM Mono');});
+  text(ctx,'100M CHECKPOINT: INITIALISED, NOT YET PRETRAINED',x,m?height*.84:height*.79,m?6.2:8,p.grey,400,'DM Mono');
   text(ctx,'A MODEL IS A JOURNEY, NOT A CHECKPOINT.',x,height*.91,m?7:8,p.dim,500,'DM Mono');
 }
 function drawStack(ctx) {
   const p=palette(),m=smallScreen(),x=m?width*.08:width*.105,y=m?height*.18:height*.22;
   label(ctx,'06 — TOOLS, QUESTIONS & CURIOSITY',x,y-9);text(ctx,'WHAT I',x,y+(m?56:78),m?52:84,p.white,700);text(ctx,'EXPLORE.',x,y+(m?109:155),m?53:88,p.yellow,700);
   const groups=[
-    ['SOFTWARE & WEB','HTML','CSS','JAVASCRIPT','THREE.JS','REACT / NEXT.JS'],
-    ['AI & MODEL WORK','PYTHON','PYTORCH','GGUF','LLAMA.CPP','GOOGLE COLAB'],
-    ['DATA & INFRASTRUCTURE','POSTGRESQL','SUPABASE','CLOUDFLARE WORKERS','GITHUB ACTIONS'],
+    ['SOFTWARE & WEB','HTML','CSS','JAVASCRIPT','THREE.JS','SUPABASE / PWA'],
+    ['AI & MODEL WORK','PYTHON','PYTORCH','GGUF','LLAMA.CPP','GOOGLE COLAB / CUDA'],
+    ['DATA & INFRASTRUCTURE','POSTGRESQL','GEONAMES / GIS','CLOUDFLARE WORKERS','GITHUB ACTIONS'],
     ['CREATIVE TECHNOLOGY','WEBGL / GLSL','3D MODELLING','INTERACTIVE DESIGN','MOBILE APPLICATIONS']
   ];
   const colW=m?width*.81:width*.34, startY=m?height*.43:height*.43, colGap=m?0:width*.07, rowGap=m?96:height*.25;
@@ -181,6 +189,7 @@ function makeSceneMask(index) {
   const p=palette();const pad=smallScreen()?23:width*.055;
   if(index!==0){text(ctx,SECTIONS[index].label,pad,height*.13,8,p.grey,400,'DM Mono');}
   if(menuOpen && smallScreen()){const navItems=['ABOUT','JOURNEY','PROJECTS','GOZIE AI','STACK','CONTACT'];const nx=width-150,ny=height*.14;navItems.forEach((item,i)=>{text(ctx,item,nx,ny+i*39,9,p.yellow,500,'DM Mono');line(ctx,nx,ny+9+i*39,nx+112,ny+9+i*39,.24);});}
+  const ix=width-(smallScreen()?15:width*.052), centerY=height/2;for(let i=0;i<7;i++){const cy=centerY+(i-3)*(smallScreen()?23:29);if(i===index){ctx.fillStyle=p.yellow;ctx.fillRect(ix-2,cy-7,4,14);}else{ctx.fillStyle='rgba(232,245,29,.45)';ctx.fillRect(ix-1.5,cy-1.5,3,3);}}
   return c;
 }
 function sampleMask(canvas) {
@@ -286,8 +295,8 @@ function setupInteraction(){
   window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;$('#scrollProgress').style.height=`${max?scrollY/max*100:0}%`;},{passive:true});
   window.addEventListener('resize',()=>{clearTimeout(resize.timer);resize.timer=setTimeout(resize,120);});
   // Pointer activation on section 3 opens real project repositories. The project names themselves remain particle-rendered.
-  canvas.addEventListener('click',e=>{if(activeScene!==3)return;const mobile=smallScreen(),left=mobile?width*.08:width*.105,top=mobile?height*.17:height*.205,headline=top+(mobile?99:145),sy=mobile?height*.43:height*.405,gapY=mobile?68:69,cardW=mobile?width*.82:width*.345,cols=mobile?1:2;
-    const x=e.clientX,y=e.clientY;for(let i=0;i<PROJECTS.length;i++){const col=i%cols,row=Math.floor(i/cols),cx=left+col*(cardW+width*.055),cy=sy+row*gapY;if(x>=cx-10&&x<=cx+cardW+14&&y>=cy-22&&y<=cy+59){window.open(PROJECTS[i].url,'_blank','noopener,noreferrer');return;}}
+  canvas.addEventListener('click',e=>{if(activeScene===6){const xx=e.clientX,yy=e.clientY;if(xx>width*.07&&xx<width*.86&&yy>height*.5&&yy<height*.88){window.open('https://github.com/henry-cee','_blank','noopener,noreferrer');return;}}if(activeScene!==3)return;const mobile=smallScreen(),left=mobile?width*.08:width*.105,top=mobile?height*.17:height*.205,headline=top+(mobile?99:145),sy=mobile?height*.43:height*.405,gapY=mobile?80:92,cardW=mobile?width*.38:width*.345,cols=2;
+    const x=e.clientX,y=e.clientY;for(let i=0;i<PROJECTS.length;i++){const col=i%cols,row=Math.floor(i/cols),cx=left+col*(cardW+width*.055),cy=sy+row*gapY;if(x>=cx-10&&x<=cx+cardW+14&&y>=cy-22&&y<=cy+78){window.open(PROJECTS[i].url,'_blank','noopener,noreferrer');return;}}
   });
 }
 function getAudio(){if(!audio){const C=window.AudioContext||window.webkitAudioContext;if(C)audio=new C();}if(audio?.state==='suspended')audio.resume();return audio;}
