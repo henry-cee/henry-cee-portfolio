@@ -79,7 +79,7 @@
       else if (kind === 'media') duration = clamp(Math.max(r.width,r.height)*.65,180,380);
       else duration = clamp(r.width*.36+r.height*.7,130,340);
       let start = Math.max(0,absTop-45);
-      if (start+duration > maxScroll+100) start = Math.max(0,maxScroll-duration+55);
+      if (start+duration > maxScroll) start = Math.max(0,maxScroll-duration);
       if (kind === 'box') createOutline(el);
       el.style.visibility = 'visible';
       el.style.transition = 'none';
