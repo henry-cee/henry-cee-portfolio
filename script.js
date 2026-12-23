@@ -1,4 +1,29 @@
-import * as THREE from 'three';
+// Load Three.js dynamically so a blocked or slow CDN does not silently kill the whole module.
+let THREE = null;
+const THREE_SOURCES = [
+  'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',
+  'https://unpkg.com/three@0.170.0/build/three.module.js'
+];
+let threeLoadError = null;
+for (const source of THREE_SOURCES) {
+  try {
+    THREE = await import(source);
+    break;
+  } catch (error) {
+    threeLoadError = error;
+    console.warn('[particle portfolio] Three.js source failed:', source, error);
+  }
+}
+if (!THREE) {
+  const fallback = document.querySelector('#fallback');
+  const detail = document.querySelector('#fallbackDetail');
+  const title = document.querySelector('#fallbackTitle');
+  if (title) title.textContent = 'The particle engine could not be downloaded.';
+  if (detail) detail.textContent = `Tried both Three.js CDNs. ${threeLoadError?.message || 'Network request failed.'}`;
+  if (fallback) fallback.hidden = false;
+  document.querySelector('#loader')?.classList.add('done');
+  throw new Error('THREE_MODULE_LOAD_FAILED', { cause: threeLoadError });
+}
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -25,7 +50,7 @@ const PROJECTS = [
 ];
 
 let renderer, scene, camera, points, geometry, material;
-let width = innerWidth, height = innerHeight, dpr = Math.min(devicePixelRatio || 1, 1.8);
+let width = innerWidth, height = innerHeight, dpr = Math.min(devicePixelRatio || 1, innerWidth < 680 ? 1.15 : 1.5);
 let particleCount = 0, activeScene = 0, currentTargets = null, morphStart = 0, morphDuration = 1.25;
 let pointer = new THREE.Vector2(-1000,-1000), pointerActive = false, pointerDown = false;
 let attractionMode = false, modeOverrideUntil = 0, timeStart = performance.now(), lastSceneChange = 0;
@@ -196,9 +221,9 @@ function sampleMask(canvas) {
   const ctx=canvas.getContext('2d',{willReadFrequently:true}),data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
   const step=Math.max(3.6,Math.sqrt(width*height/(smallScreen()?9500:24000))*0.95),samples=[];
   for(let y=0;y<canvas.height;y+=step)for(let x=0;x<canvas.width;x+=step){const k=(Math.floor(y)*canvas.width+Math.floor(x))*4,a=data[k+3];if(a>105){samples.push([x,canvas.height-y,data[k]/255,data[k+1]/255,data[k+2]/255]);}}
-  const max=smallScreen()?11500:26000;let chosen=samples;
+  const max=smallScreen()?7600:24000;let chosen=samples;
   if(chosen.length>max){const stride=chosen.length/max,cut=[];for(let i=0;i<max;i++)cut.push(chosen[Math.floor(i*stride)]);chosen=cut;}
-  const count=Math.max(chosen.length,smallScreen()?8500:18000),targets=new Float32Array(count*3),colors=new Float32Array(count*3),seeds=new Float32Array(count);
+  const count=Math.max(chosen.length,smallScreen()?6200:16000),targets=new Float32Array(count*3),colors=new Float32Array(count*3),seeds=new Float32Array(count);
   for(let i=0;i<count;i++){
     const s=chosen[i%chosen.length];const k=i*3;
     if(s){targets[k]=s[0];targets[k+1]=s[1];targets[k+2]=(Math.random()-.5)*1.5;colors[k]=s[2];colors[k+1]=s[3];colors[k+2]=s[4];}
@@ -244,29 +269,119 @@ function morphTo(index,initial=false) {
   sceneButtons.forEach((b,i)=>b.classList.toggle('active',i===index));
   $$('[data-nav]').forEach(a=>a.classList.toggle('active',Number(a.dataset.nav)===index));
 }
+let initializationStage = 'loading Three.js';
+let rendererFailure = null;
+function showEngineError(error, stage = initializationStage) {
+  rendererFailure = error;
+  console.error(`[particle portfolio] ${stage}:`, error);
+  const fallback = $('#fallback');
+  const title = $('#fallbackTitle');
+  const detail = $('#fallbackDetail');
+  if (title) title.textContent = 'Your browser supports WebGL. The particle engine hit an initialization error.';
+  if (detail) {
+    const message = error?.message || String(error || 'Unknown initialization error');
+    detail.textContent = `Stage: ${stage}. ${message}`;
+  }
+  $('#loader')?.classList.add('done');
+  if (fallback) fallback.hidden = false;
+}
 function setupThree() {
-  try{
-    renderer=new THREE.WebGLRenderer({canvas:$('#particleCanvas'),alpha:true,antialias:false,powerPreference:'high-performance'});
-    renderer.setPixelRatio(dpr);renderer.setSize(width,height,false);renderer.setClearColor(0x090a08,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
-    scene=new THREE.Scene();camera=new THREE.OrthographicCamera(0,width,height,0,-1000,1000);camera.position.z=100;
-    material=pointShader();material.uniforms.uPixelRatio.value=dpr;
-    morphTo(0,true);animate(performance.now());
-    setTimeout(()=>{$('#loader').classList.add('done');},500);
-  }catch(err){console.error(err);$('#loader').classList.add('done');$('#fallback').hidden=false;}
+  try {
+    initializationStage = 'checking WebGL 2';
+    const canvas = $('#particleCanvas');
+    const contextOptions = {
+      alpha: true,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      premultipliedAlpha: true,
+      preserveDrawingBuffer: false,
+      powerPreference: 'low-power',
+      failIfMajorPerformanceCaveat: false
+    };
+    // Let Three.js create the context itself. A separate probe context can
+    // consume a device context slot and hide the original renderer exception.
+    initializationStage = 'creating the WebGL renderer';
+    renderer = new THREE.WebGLRenderer({ canvas, ...contextOptions });
+    if (!renderer.capabilities.isWebGL2) throw new Error('This Three.js build requires WebGL 2, but the browser returned a different context.');
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(width, height, false);
+    renderer.setClearColor(0x090a08, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.info.autoReset = true;
+    renderer.debug.checkShaderErrors = true;
+
+    initializationStage = 'creating the particle scene';
+    scene = new THREE.Scene();
+    camera = new THREE.OrthographicCamera(0, width, height, 0, -1000, 1000);
+    camera.position.z = 100;
+    material = pointShader();
+    material.uniforms.uPixelRatio.value = dpr;
+
+    initializationStage = 'building the first particle formation';
+    morphTo(0, true);
+    initializationStage = 'rendering the first particle frame';
+    animate(performance.now());
+    canvas.addEventListener('webglcontextlost', event => {
+      event.preventDefault();
+      cancelAnimationFrame(frameId);
+      showEngineError(new Error('The graphics context was lost. Reload this page to restore the particle engine.'), 'WebGL context lost');
+    }, false);
+    $('#retryEngine')?.addEventListener('click', () => location.reload());
+    setTimeout(() => {
+      $('#loader')?.classList.add('done');
+      $('#fallback').hidden = true;
+    }, 650);
+  } catch (err) {
+    showEngineError(err, initializationStage);
+  }
 }
 function resize() {
-  width=innerWidth;height=innerHeight;dpr=Math.min(devicePixelRatio||1,smallScreen()?1.45:1.8);
-  if(renderer){renderer.setPixelRatio(dpr);renderer.setSize(width,height,false);camera.left=0;camera.right=width;camera.top=height;camera.bottom=0;camera.updateProjectionMatrix();material.uniforms.uPixelRatio.value=dpr;morphTo(activeScene,true);}
+  width = innerWidth;
+  height = innerHeight;
+  dpr = Math.min(devicePixelRatio || 1, smallScreen() ? 1.15 : 1.5);
+  if (renderer && camera && material) {
+    try {
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(width, height, false);
+      camera.left = 0;
+      camera.right = width;
+      camera.top = height;
+      camera.bottom = 0;
+      camera.updateProjectionMatrix();
+      material.uniforms.uPixelRatio.value = dpr;
+      morphTo(activeScene, true);
+    } catch (error) {
+      showEngineError(error, 'resizing the WebGL canvas');
+    }
+  }
 }
 function animate(now) {
-  frameId=requestAnimationFrame(animate);if(!renderer||!material)return;
-  const dt=now-lastFrame;lastFrame=now;fpsSamples.push(dt);if(fpsSamples.length>40)fpsSamples.shift();
-  if(now-morphStart<morphDuration){const t=Math.min(1,(now-morphStart)/morphDuration);material.uniforms.uMorph.value=1-Math.pow(1-t,3);}else material.uniforms.uMorph.value=1;
-  material.uniforms.uTime.value=(now-timeStart)/1000;material.uniforms.uPointer.value.copy(pointer);
-  const attracting=pointerDown||attractionMode;material.uniforms.uForce.value=attracting?-1.0:1.0;
-  material.uniforms.uRadius.value=smallScreen()?115:165;
-  if(now>modeOverrideUntil&&attractionMode){attractionMode=false;updateModeLabel();}
-  renderer.render(scene,camera);
+  frameId = requestAnimationFrame(animate);
+  if (!renderer || !material) return;
+  try {
+    const dt = now - lastFrame;
+    lastFrame = now;
+    fpsSamples.push(dt);
+    if (fpsSamples.length > 40) fpsSamples.shift();
+    if (now - morphStart < morphDuration) {
+      const t = Math.min(1, (now - morphStart) / morphDuration);
+      material.uniforms.uMorph.value = 1 - Math.pow(1 - t, 3);
+    } else material.uniforms.uMorph.value = 1;
+    material.uniforms.uTime.value = (now - timeStart) / 1000;
+    material.uniforms.uPointer.value.copy(pointer);
+    const attracting = pointerDown || attractionMode;
+    material.uniforms.uForce.value = attracting ? -1.0 : 1.0;
+    material.uniforms.uRadius.value = smallScreen() ? 115 : 165;
+    if (now > modeOverrideUntil && attractionMode) {
+      attractionMode = false;
+      updateModeLabel();
+    }
+    renderer.render(scene, camera);
+  } catch (error) {
+    cancelAnimationFrame(frameId);
+    showEngineError(error, 'rendering the particle frame');
+  }
 }
 function setScene(index,scroll=true) {
   index=Math.max(0,Math.min(6,index));if(index===activeScene&&scroll)return;
@@ -310,4 +425,14 @@ function reduceVisualDOM(){
   $('#cursorTip').classList.remove('hidden');
 }
 
-setupInteraction();reduceVisualDOM();setupThree();updateModeLabel();
+window.addEventListener('error', event => {
+  if (!rendererFailure && event?.error) showEngineError(event.error, 'uncaught browser error');
+});
+window.addEventListener('unhandledrejection', event => {
+  if (!rendererFailure) showEngineError(event.reason, 'unhandled asynchronous error');
+});
+$('#retryEngine')?.addEventListener('click', () => location.reload());
+setupInteraction();
+reduceVisualDOM();
+updateModeLabel();
+setupThree();

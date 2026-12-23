@@ -11,7 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body>
   <div class="loader" id="loader" aria-live="polite">
@@ -61,7 +60,13 @@
   </div>
   <div class="sound-control"><button id="soundButton" type="button" aria-pressed="false"><span>♫</span><b id="soundText">SOUND OFF</b></button></div>
   <div class="fallback" id="fallback" hidden>
-    <div class="fallback-inner"><p>HC ✳ / PARTICLE PORTFOLIO</p><h1>Henry Cee</h1><h2>Technology-focused builder.</h2><p>This experience needs WebGL and an internet connection to load Three.js. Please enable hardware acceleration or use a modern browser.</p></div>
+    <div class="fallback-inner">
+      <p>HC ✳ / PARTICLE PORTFOLIO</p>
+      <h1 id="fallbackTitle">The particle engine is starting.</h1>
+      <h2>Henry Cee · Technology-focused builder.</h2>
+      <p id="fallbackDetail">Checking the graphics engine…</p>
+      <button id="retryEngine" type="button">RETRY PARTICLE ENGINE ↻</button>
+    </div>
   </div>
   <script type="module" src="script.js"></script>
 </body>
