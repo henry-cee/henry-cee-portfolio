@@ -1,39 +1,30 @@
-# Henry Cee — Cursor-built Portfolio
+# Henry Cee — Scroll-built cursor portfolio
 
-A from-scratch recreation of the cursor-swarm portfolio concept shown in Ravi Paribrajak's reference video, personalized for Henry Cee / Gozie.
+This portfolio uses a team of 18 visible cursor agents to build the page in real time.
 
-## Core experience
+## Scroll-synchronised construction
 
-- 18 independent animated cursor agents assemble the page as visitors scroll.
-- Agents draw component wireframes, trace image frames and reveal text as if typing it.
-- Every agent has its own role label and accent colour.
-- A four-colour palette lets visitors change the brand accent.
-- Press **Space** or **R** to replay the assembly; press **A** to toggle the slower build speed.
-- **Skip Build** reveals the complete site immediately.
-- At the end, exactly 760 cursor-shaped marks gather into the word **FOLLOW**.
-- After assembling, the cursor agents gather around the visitor's pointer and frame interactive links.
+- Every marked heading, text block, portrait, card and outlined component has a build-progress value calculated directly from the real page scroll position.
+- Scroll down to assemble the page. Scroll up to reverse the same construction.
+- Slow scrolling reveals content slowly; fast scrolling advances it quickly. When scrolling stops, the construction freezes at that exact stage.
+- The 18 cursor agents travel along text reveal fronts, image circles and hand-drawn box outlines.
+- The final 760 cursor-shaped marks assemble the word FOLLOW as the contact section is reached; scrolling backwards disperses them again.
+- The accent-colour selector changes cursor and outline colours.
+
+## Portrait
+
+The supplied Henry Cee portrait is stored at `assets/henry-cee.webp` and appears in the circular hero frame.
+
+## Mobile
+
+The layout is compact and responsive. The same scroll-linked build behaviour works with touch scrolling on phones. No WebGL, Three.js, prerecorded video or autoplay timer is required.
 
 ## Technology
 
-Plain HTML, CSS and JavaScript in a single `index.html`. No framework, no Three.js, no WebGL and no external animation library. The cursor swarm and final 760-cursor formation use browser-native DOM animation and a 2D canvas.
+Vanilla HTML, CSS and JavaScript, CSS clipping masks, inline SVG outline paths and a 2D canvas for the final cursor formation.
 
-## Run locally
+## Deployment
 
-Serve this folder over HTTP:
+GitHub Pages is deployed by the Actions workflow on pushes to `main`.
 
-```bash
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-## Publish
-
-The repository's GitHub Actions workflow publishes the root folder to GitHub Pages whenever a change is pushed to `main`.
-
-Live URL: https://henry-cee.github.io/henry-cee-portfolio/
-
-## Personalisation still to add
-
-- Henry's own portrait, to replace the HC monogram in the circular portrait frame.
-- Confirmed public email and social links, if he wants them displayed.
+Live site: https://henry-cee.github.io/henry-cee-portfolio/
