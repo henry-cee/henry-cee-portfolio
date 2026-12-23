@@ -1,52 +1,39 @@
-# Henry Cee — Particle Portfolio
+# Henry Cee — Cursor-built Portfolio
 
-A personal portfolio built around a GPU-rendered particle field. Visible type and graphic layouts are sampled from canvas masks and drawn as shader-driven points. The same point field morphs between all seven sections.
+A from-scratch recreation of the cursor-swarm portfolio concept shown in Ravi Paribrajak's reference video, personalized for Henry Cee / Gozie.
 
-## Particle experience
+## Core experience
 
-- Particle-generated text and visual layouts for the introduction, biography, journey, projects, GOZIE AI, interests and contact.
-- Cursor repulsion by default; holding a mouse or finger pulls particles toward the pointer.
-- A mode button switches between attraction and repulsion.
-- Scroll-driven morphing between the seven scenes.
-- Project formations open their corresponding repository links.
-
-## Mobile and graphics compatibility
-
-- Three.js 0.170.0 is loaded dynamically from jsDelivr, with an unpkg fallback.
-- The renderer uses a low-power context preference, disables unnecessary depth/stencil/antialias buffers, and caps device pixel ratio on mobile.
-- Particle counts are reduced on small screens.
-- WebGL context loss and initialization errors are reported with the actual stage and a retry action; the site no longer mislabels every startup failure as missing WebGL.
-- Touch uses Pointer Events, so phones and desktop share the same particle interaction model.
-
-## Profile content
-
-The profile uses the supplied Henry Cee / Gozie information. It avoids inventing employment, degrees, years of experience, metrics or contact details. GOZIE-100M is correctly described as an initial-weights experiment rather than a pretrained production model.
+- 18 independent animated cursor agents assemble the page as visitors scroll.
+- Agents draw component wireframes, trace image frames and reveal text as if typing it.
+- Every agent has its own role label and accent colour.
+- A four-colour palette lets visitors change the brand accent.
+- Press **Space** or **R** to replay the assembly; press **A** to toggle the slower build speed.
+- **Skip Build** reveals the complete site immediately.
+- At the end, exactly 760 cursor-shaped marks gather into the word **FOLLOW**.
+- After assembling, the cursor agents gather around the visitor's pointer and frame interactive links.
 
 ## Technology
 
-- HTML, CSS and modern JavaScript modules.
-- Three.js 0.170.0.
-- Custom GLSL vertex and fragment shaders.
-- Canvas mask sampling to transform visible text and graphics into particle targets.
-- GitHub Pages through GitHub Actions.
+Plain HTML, CSS and JavaScript in a single `index.html`. No framework, no Three.js, no WebGL and no external animation library. The cursor swarm and final 760-cursor formation use browser-native DOM animation and a 2D canvas.
 
 ## Run locally
 
-Serve the repository over HTTP:
+Serve this folder over HTTP:
 
 ```bash
 python -m http.server 8000
 ```
 
-Open http://localhost:8000. An internet connection is required to load Three.js from its CDN sources.
+Then open `http://localhost:8000`.
 
-## Deploy
+## Publish
 
-The `.github/workflows/pages.yml` workflow deploys the repository root to GitHub Pages on every push to `main`.
+The repository's GitHub Actions workflow publishes the root folder to GitHub Pages whenever a change is pushed to `main`.
 
 Live URL: https://henry-cee.github.io/henry-cee-portfolio/
 
-## Still needed for full personalisation
+## Personalisation still to add
 
-- A personal portrait photo, so the face can be converted into a particle formation.
-- Confirmed email and social profile URLs for direct contact links.
+- Henry's own portrait, to replace the HC monogram in the circular portrait frame.
+- Confirmed public email and social links, if he wants them displayed.
