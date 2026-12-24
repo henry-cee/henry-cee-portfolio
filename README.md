@@ -1,39 +1,17 @@
-# Henry Cee — Pinned scroll-built cursor portfolio
+# Henry Cee — Unified scroll-built cursor portfolio
 
-This portfolio uses 18 visible cursor agents to construct each scene while the visitor scrolls.
+Five continuous, pinned scenes are connected by compact scroll runways and overlapping hand-offs. As visitors scroll, 18 cursor agents construct the current scene in place. Once a scene is complete, it begins to slide away as the next scene enters, then construction continues.
 
-## Pinned, scroll-driven experience
+- No autoplay or prerecorded video.
+- Scroll position directly drives scene and element build progress.
+- Scroll speed affects how quickly the visitor moves through construction.
+- Scrolling backward reverses the build.
+- Short overlapping transitions connect all categories into one continuous experience.
+- The final 760 cursor shapes assemble FOLLOW.
+- Mobile uses the same native touch-scroll interaction.
 
-- Each chapter has a sticky viewport and its own invisible scroll runway.
-- While scrolling through a chapter, the viewport stays in place and the cursor swarm builds the content inside it.
-- When a chapter is complete, the sticky viewport naturally moves upward and the next chapter takes its place.
-- Scroll speed directly determines build speed; stopping the scroll freezes construction.
-- Scrolling upward reverses the build and returns to earlier chapters.
-- The page uses native browser scrolling, not autoplay or a prerecorded video.
-- The final 760 cursor-shaped marks assemble FOLLOW as the final scene is built.
+The supplied Henry Cee portrait is in `assets/henry-cee.webp`.
 
-## Portrait
+Built with vanilla HTML, CSS, JavaScript, sticky positioning, SVG outlines and canvas cursor shapes. No WebGL or Three.js required.
 
-The supplied Henry Cee portrait is shown in the circular hero frame at `assets/henry-cee.webp`.
-
-## Mobile
-
-The five chapters are compacted to fit a phone viewport. The sticky-scene behaviour and scroll-linked construction use native touch scrolling. No WebGL, Three.js or video playback is required.
-
-## Technology
-
-Vanilla HTML, CSS and JavaScript, native sticky positioning, scroll-position progress mapping, CSS clipping masks, SVG outline paths and a 2D canvas cursor formation.
-
-## Local preview
-
-Serve the root folder through a local web server, for example:
-
-```bash
-python -m http.server 8000
-```
-
-## Deployment
-
-GitHub Pages deploys through GitHub Actions on pushes to `main`.
-
-Live site: https://henry-cee.github.io/henry-cee-portfolio/
+Live: https://henry-cee.github.io/henry-cee-portfolio/

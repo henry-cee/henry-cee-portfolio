@@ -200,6 +200,31 @@ main{padding-top:var(--header-height)}
   .agent svg{width:15px;height:20px}
 }
 @media(prefers-reduced-motion:reduce){.scene-stage{scroll-behavior:auto}}
+
+/* Unified continuous chapters: no oversized empty runways */
+.scene-shell{margin:0;isolation:isolate}
+.scene-stage{
+  transform-origin:50% 50%;
+  will-change:transform,opacity;
+  backface-visibility:hidden;
+  transition:opacity 80ms linear,filter 80ms linear;
+  background:var(--bg);
+}
+.scene-stage.section{border-bottom:1px solid rgba(var(--accent-rgb),.18)}
+.scene-shell:not(:last-child) .scene-stage:after{
+  content:"";position:absolute;left:6vw;right:6vw;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(var(--accent-rgb),.45),transparent);
+  pointer-events:none
+}
+.scene-stage .section-kicker{margin-bottom:clamp(8px,1.8vh,18px)}
+.scene-stage .projects-head{margin-bottom:clamp(12px,2vh,22px)}
+.scene-stage .stack-head{margin-bottom:clamp(12px,2vh,22px)}
+.scene-stage .hero-stats{margin-top:clamp(14px,3vh,28px)}
+.scene-stage .follow-wrap{margin-bottom:0}
+@media(max-width:680px){
+  .scene-stage{transition:opacity 60ms linear,filter 60ms linear}
+  .scene-shell:not(:last-child) .scene-stage:after{left:18px;right:18px}
+}
 </style>
 </head>
 <body>
