@@ -207,7 +207,7 @@ main{padding-top:var(--header-height)}
   transform-origin:50% 50%;
   will-change:transform,opacity;
   backface-visibility:hidden;
-  transition:opacity 80ms linear,filter 80ms linear;
+  transition:none;
   background:var(--bg);
 }
 .scene-stage.section{border-bottom:1px solid rgba(var(--accent-rgb),.18)}
@@ -222,7 +222,7 @@ main{padding-top:var(--header-height)}
 .scene-stage .hero-stats{margin-top:clamp(14px,3vh,28px)}
 .scene-stage .follow-wrap{margin-bottom:0}
 @media(max-width:680px){
-  .scene-stage{transition:opacity 60ms linear,filter 60ms linear}
+  .scene-stage{transition:none}
   .scene-shell:not(:last-child) .scene-stage:after{left:18px;right:18px}
 }
 </style>

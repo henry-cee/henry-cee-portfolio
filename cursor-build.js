@@ -344,20 +344,26 @@
     });
   }
 
+  function smoothStep(value) {
+    const t=clamp(value,0,1);
+    return t*t*(3-2*t);
+  }
+
   function updateSceneTransitions(scrollY) {
     scenes.forEach((scene,index)=>{
       const sceneProgress=clamp((scrollY-scene.start)/scene.runway,0,1);
       scene.progress=sceneProgress;
+      // Both panels use the same scroll interval for a seamless crossfade.
       const enterStart=scene.start-scene.transition;
-      const enter=clamp((scrollY-enterStart)/Math.max(1,scene.transition),0,1);
+      const enter=smoothStep((scrollY-enterStart)/Math.max(1,scene.transition));
       const exitStart=scene.start+scene.runway;
-      const exit= index===scenes.length-1 ? 0 : clamp((scrollY-exitStart)/Math.max(1,scene.transition),0,1);
-      const translate=(1-enter)*18-exit*24;
-      const scale=.992+.008*enter-.012*exit;
-      const opacity=(.82+.18*enter)*(1-.18*exit);
+      const exit=index===scenes.length-1 ? 0 : smoothStep((scrollY-exitStart)/Math.max(1,scene.transition));
+      const translate=(1-enter)*28-exit*34;
+      const scale=.985+.015*enter-.012*exit;
+      const opacity=Math.max(.001,enter*(1-exit));
       scene.stage.style.transform='translate3d(0,'+translate+'px,0) scale('+scale+')';
       scene.stage.style.opacity=String(opacity);
-      scene.stage.style.filter='blur('+(1-enter)*1.2+'px)';
+      scene.stage.style.filter='none';
       scene.stage.style.zIndex=String(10+index);
     });
   }
