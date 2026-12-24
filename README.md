@@ -1,28 +1,24 @@
-# Henry Cee — Cursor-built portfolio
+# Henry Cee
 
-A pinned, scroll-controlled personal portfolio reconstructed from the supplied cursor-built website video.
+[Open the portfolio](https://henry-cee.github.io/henry-cee-portfolio/)
 
-## Reference-inspired structure
-- Full-width outlined DEVELOPER typography above the hero.
-- Henry Cee identity, supplied circular portrait, current-work panels and profile metrics.
-- Two-column HOW I GOT HERE biography and milestone layout.
-- Eight illustrated project cards, arranged as three columns on desktop and a compact complete list on mobile.
-- Wide WHAT I BUILD WITH technology bands.
-- Final collaboration call-to-action and the 760-cursor FOLLOW formation.
+The portfolio is a static site with no build step or external runtime dependencies. Open index.html or serve this folder with a local HTTP server. Pushing to main triggers the existing GitHub Pages workflow.
 
-## Cursor construction engine
-- 18 cursor agents with individual colours and role tags.
-- Separate SVG outlines for interface panels and cards, animated corner anchors and small blue measurement labels.
-- The content inside each element is revealed as the cursor team traces its outline.
-- Portrait and project artwork use their own reveal styles.
-- Each chapter remains pinned while its construction progresses.
-- Build progress begins as the next chapter enters during the previous chapter's hand-off; no blank chapter appears.
-- Fast scrolling moves construction quickly; slow scrolling moves it slowly; stopping holds the exact build frame; reversing the scroll reverses the construction.
+## Editing
 
-## Mobile
-Responsive single-viewport scene layouts keep all eight project entries and all four technology groups inside the chapter. Native touch scrolling controls the same construction sequence. No WebGL, Three.js or video playback is required.
+- index.html contains the biography, navigation, project descriptions, links and technology groups. Each project has one source of content, reused in its detail dialog.
+- portfolio.css contains the layout, poster typography, portrait mask, colour variables and responsive styles.
+- cursor-build.js handles the gallery, procedural covers, settings and scroll animation. Each cover is keyed by its article ID in paintCover. The drawing canvas is decorative and ignores pointer events.
+- assets contains the original portrait, HC icon, local Latin font subsets and their SIL Open Font License texts.
 
-## Technology
-Vanilla HTML, CSS and JavaScript, SVG stroke paths, CSS clipping and a 2D canvas cursor formation.
+## Interaction
 
-Live site: https://henry-cee.github.io/henry-cee-portfolio/
+Scroll to trace the page, or use the navigation to go directly to a section. Scroll in reverse to rewind. Sections that fit the available height can pin briefly during assembly. Taller content stays in normal reading order. The colour swatches and footer motion preference use browser storage when available. The initial motion setting follows the operating system preference.
+
+Open any project from the gallery. Previous, Next and the keyboard arrow keys switch projects. Escape closes the dialog. Without JavaScript the project descriptions and links appear directly in the page.
+
+Contact is through GitHub. Visitors can follow the profile or review a public issue draft before submitting a collaboration idea.
+
+## Checks before publishing
+
+Run `node --check cursor-build.js`. Check the home, about, projects, stack and contact links at desktop and phone widths. Check that all nine projects are accessible in grid and list views, that colour changes persist, and that disabling effects leaves all content readable.
