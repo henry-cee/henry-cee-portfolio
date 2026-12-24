@@ -149,7 +149,19 @@
       const rect = element.getBoundingClientRect();
       const kind = element.dataset.build || 'type';
       const isFixedHeader = !!element.closest('.site-header');
-      const absoluteTop = isFixedHeader ? rect.top : rect.top + window.scrollY;
+      const shell = element.closest('[data-pinned-scene]');
+      let absoluteTop;
+      if (isFixedHeader) {
+        absoluteTop = rect.top;
+      } else if (shell) {
+        const stage = $('.scene-stage', shell);
+        const shellDocumentTop = shell.getBoundingClientRect().top + window.scrollY;
+        const stageRect = stage.getBoundingClientRect();
+        // Use the element's offset inside the sticky stage, not its temporary viewport position.
+        absoluteTop = shellDocumentTop + (rect.top - stageRect.top);
+      } else {
+        absoluteTop = rect.top + window.scrollY;
+      }
       const duration = buildDuration(element, rect);
       if (kind === 'box') createOutline(element);
       element.style.visibility = 'visible';
