@@ -226,7 +226,7 @@ function createFollowPoints(){
   });
 }
 function cursorShape(ctx,x,y,s,color){
-  ctx.save();ctx.translate(x,y);ctx.scale(s/14,s/14);ctx.fillStyle=color;ctx.strokeStyle='#090909';ctx.lineWidth:.7;
+  ctx.save();ctx.translate(x,y);ctx.scale(s/14,s/14);ctx.fillStyle=color;ctx.strokeStyle='#090909';ctx.lineWidth=.7;
   ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,13);ctx.lineTo(3.4,9.7);ctx.lineTo(6.1,15);ctx.lineTo(8.2,14);ctx.lineTo(5.8,8.6);ctx.lineTo(11,8.2);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
 }
 function drawFollow(p){
