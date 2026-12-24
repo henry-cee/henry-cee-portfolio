@@ -193,7 +193,7 @@ function applyItem(item,p){
     o.path.style.opacity=String(.35+.65*p);
     const corners=[[r.left,r.top],[r.right,r.top],[r.right,r.bottom],[r.left,r.bottom]];
     o.anchors.forEach((a,i)=>{
-      a.setAttribute('cx',corners[i][0]);a.setAttribute('cy',corners[i][1]);a.style.opacity=String(p>.5?1:p*2);
+      a.setAttribute('cx',corners[i][0]);a.setAttribute('cy',corners[i][1]);a.style.opacity=String(item.kind==='media'?0:(p>.48?1:p*2));
     });
     const lx=(r.left+r.right)/2,ly=r.bottom+12;
     o.labelBg.setAttribute('x',lx-item.labelWidth/2);
@@ -244,7 +244,9 @@ function prepareFollow(){
 function smooth(value){const t=clamp(value,0,1);return t*t*(3-2*t);}
 function updateTransitions(y){
   scenes.forEach((scene,index)=>{
-    scene.progress=clamp((y-scene.start)/scene.runway,0,1);
+    const buildStart=scene.index===0?scene.start:scene.start-scene.transition;
+    const buildEnd=scene.start+scene.runway;
+    scene.progress=clamp((y-buildStart)/Math.max(1,buildEnd-buildStart),0,1);
     const enter=smooth((y-(scene.start-scene.transition))/Math.max(1,scene.transition));
     const exit=index===scenes.length-1?0:smooth((y-(scene.start+scene.runway))/Math.max(1,scene.transition));
     const opacity=Math.max(.001,enter*(1-exit));
@@ -261,7 +263,8 @@ function update(){
   if(Math.abs(delta)>.25)direction=delta>0?1:-1;
   const speed=Math.abs(delta)/dt;
   updateTransitions(y);
-  const activeScene=scenes.filter(s=>s.progress>=0&&s.progress<1).sort((a,b)=>b.index-a.index)[0]||scenes[scenes.length-1];
+  let activeScene=scenes[0];
+  scenes.forEach(scene=>{const buildStart=scene.index===0?scene.start:scene.start-scene.transition;if(y>=buildStart)activeScene=scene;});
   const candidates=items.filter(item=>item.scene===activeScene);
   const active=[];
   candidates.forEach(item=>{
